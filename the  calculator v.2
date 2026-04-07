@@ -1,0 +1,72 @@
+import math 
+
+print("Welcome to my calculator!")
+
+def check_name_easter_egg(name):
+    ddlc_names = ["monika", "yuri", "natsuki", "sayori"]
+    if name.lower() in ddlc_names:
+        print(f"just {name}")
+        return True
+    return False
+
+def main():
+    name = input("Enter your name: ")
+    if check_name_easter_egg(name):
+        return
+
+    while True:
+        num1 = float(input("\nEnter the first number: "))
+        num2 = float(input("Enter the second number: "))
+
+        print("\nChoose operation")
+        print("1 - Addition (+)")
+        print("2 - Subtraction (-)")
+        print("3 - Multiplication (*)")
+        print("4 - Division (/)")
+        print("5 - power (x^y)")
+        print("6 - square root")
+        print("7 - sin")
+        print("8 - cos")
+        print("9 - tan")
+
+        operation = input("Enter 1–9: ")
+
+        if operation == "1":
+            result = num1 + num2
+            symbol = "+"
+        elif operation == "2":
+            result = num1 - num2
+            symbol = "-"
+        elif operation == "3":
+            result = num1 * num2
+            symbol = "*"
+        elif operation == "4":
+            result = num1 / num2 if num2 != 0 else "Error"
+            symbol = "/"
+        elif operation == "5":
+            result = num1 ** num2
+            symbol = "^"
+        elif operation == "6":
+            result = math.sqrt(num1)
+            symbol = "√"
+        elif operation == "7":
+            result = math.sin(math.radians(num1))
+            symbol = "sin"
+        elif operation == "8":
+            result = math.cos(math.radians(num1))
+            symbol = "cos"
+        elif operation == "9":
+            result = math.tan(math.radians(num1))
+            symbol = "tan"
+        else:
+            result = "Invalid"
+            symbol = "?"
+
+        print(f"\n{num1} {symbol} {num2} = {result}")
+
+        again = input("\nDo you want to calculate again? (y/n): ").lower()
+        if again != "y":
+            print("Goodbye!")
+            break
+
+main()
